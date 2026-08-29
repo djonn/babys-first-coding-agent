@@ -1,6 +1,7 @@
 export type ChatCompletionMessage = {
   role: "user" | "assistant" | "system";
   content: string;
+  reasoning_content: string | undefined;
 };
 
 export type ChatCompletionRequest = {

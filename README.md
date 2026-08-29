@@ -11,7 +11,7 @@ Here are some goals, maybe they will change
 [x] Call OpenAI-compatible API with no dependencies.
 [x] Invoke by inputting prompt in CLI.
 [x] Model selection in CLI.
-[] Persist a session/context to allow conversations.
+[x] Persist a session/context to allow conversations.
 [] System prompt read from AGENTS.md
 [] Tool usage loop (dummy tool)
 [] Glob Files tool (return path + bytes, maybe line count)
@@ -26,7 +26,7 @@ For development you can either use .env file or explicitly specify environment v
 Run the agent with the dev script providing any necesary cli arguments.
 
 ```
-npm run dev -- "What are some lesser known museums in Copenhagen? Keep the answer very short."
+npm run dev -- "What are some lesser known museums in Copenhagen? Keep the answer very short." --new
 ```
 
 ## References
