@@ -8,16 +8,16 @@ The code and feature set should remain minimal as maybe I want to use it to tell
 
 Here are some goals, maybe they will change
 
-[x] Call OpenAI-compatible API with no dependencies.
-[x] Invoke by inputting prompt in CLI.
-[x] Model selection in CLI.
-[x] Persist a session/context to allow conversations.
-[] System prompt read from AGENTS.md
-[] Tool usage loop (dummy tool)
-[] Glob Files tool (return path + bytes, maybe line count)
-[] Read File tool (whole file)
-[] Read File tool (line range)
-[] Write File tool
+- [x] Call OpenAI-compatible API with no dependencies.
+- [x] Invoke by inputting prompt in CLI.
+- [x] Model selection in CLI.
+- [x] Persist a session/context to allow conversations.
+- [ ] System prompt read from AGENTS.md
+- [ ] Tool usage loop (dummy tool)
+- [ ] Glob Files tool (return path + bytes, maybe line count)
+- [ ] Read File tool (whole file)
+- [ ] Read File tool (line range)
+- [ ] Write File tool
 
 ## How to run
 
