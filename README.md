@@ -10,7 +10,7 @@ Here are some goals, maybe they will change
 
 [x] Call OpenAI-compatible API with no dependencies.
 [x] Invoke by inputting prompt in CLI.
-[] Model selection in CLI.
+[x] Model selection in CLI.
 [] Persist a session/context to allow conversations.
 [] System prompt read from AGENTS.md
 [] Tool usage loop (dummy tool)

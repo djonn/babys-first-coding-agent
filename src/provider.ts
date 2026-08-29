@@ -7,9 +7,16 @@ const API_KEY: string | undefined = process.env["OPENAI_API_KEY"];
 const BASE_URL: string | undefined = process.env["OPENAI_API_BASE_URL"];
 const MODEL = "gemma-4-26b";
 
-export const prompt = async (message: string): Promise<string> => {
+type PromptOptions = {
+  model: string | undefined;
+};
+
+export const prompt = async (
+  message: string,
+  options?: PromptOptions,
+): Promise<string> => {
   const body: ChatCompletionRequest = {
-    model: MODEL,
+    model: options?.model ?? MODEL,
     messages: [
       {
         role: "user",
