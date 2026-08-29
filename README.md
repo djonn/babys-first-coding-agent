@@ -8,7 +8,7 @@ The code and feature set should remain minimal as maybe I want to use it to tell
 
 Here are some goals, maybe they will change
 
-[] Call OpenAI-compatible API with no dependencies.
+[x] Call OpenAI-compatible API with no dependencies.
 [] Invoke by inputting prompt in CLI.
 [] Model selection in CLI.
 [] Persist a session/context to allow conversations.
@@ -18,3 +18,7 @@ Here are some goals, maybe they will change
 [] Read File tool (whole file)
 [] Read File tool (line range)
 [] Write File tool
+
+## References
+
+OpenAI API Reference - https://developers.openai.com/api/reference/overview
