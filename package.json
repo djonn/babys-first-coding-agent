@@ -1,0 +1,31 @@
+{
+  "name": "babys-first-coding-agent",
+  "version": "1.0.0",
+  "description": "Experimenting with building a super lightweight (dumb) llm coding agent",
+  "keywords": [
+    "experiment",
+    "ai",
+    "llm",
+    "harness",
+    "cli",
+    "coding"
+  ],
+  "license": "ISC",
+  "author": "djonn",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "node --import=tsx --require dotenv/config src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "dotenv": "^17.4.2",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
