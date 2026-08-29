@@ -1,13 +1,24 @@
+import { parseArgs, type PromptAction } from "./cli.js";
 import { prompt } from "./provider.js";
 
-const PROMPT =
-  "What are some lesser known museums in Copenhagen? Keep the answer very short.";
-
 const main = async () => {
-  console.log("> " + PROMPT);
+  const cliAction = parseArgs(process.argv);
+
+  switch (cliAction.action) {
+    case "prompt":
+      handlePrompt(cliAction);
+      break;
+    case "error":
+      console.error(cliAction.error);
+      process.exit(1);
+  }
+};
+
+const handlePrompt = async (action: PromptAction): Promise<void> => {
+  console.log("> " + action.message);
   console.log();
 
-  const response = await prompt(PROMPT);
+  const response = await prompt(action.message);
   console.log(response);
 };
 

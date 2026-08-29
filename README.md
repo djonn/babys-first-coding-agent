@@ -9,7 +9,7 @@ The code and feature set should remain minimal as maybe I want to use it to tell
 Here are some goals, maybe they will change
 
 [x] Call OpenAI-compatible API with no dependencies.
-[] Invoke by inputting prompt in CLI.
+[x] Invoke by inputting prompt in CLI.
 [] Model selection in CLI.
 [] Persist a session/context to allow conversations.
 [] System prompt read from AGENTS.md
@@ -18,6 +18,16 @@ Here are some goals, maybe they will change
 [] Read File tool (whole file)
 [] Read File tool (line range)
 [] Write File tool
+
+## How to run
+
+For development you can either use .env file or explicitly specify environment variables.
+
+Run the agent with the dev script providing any necesary cli arguments.
+
+```
+npm run dev -- "What are some lesser known museums in Copenhagen? Keep the answer very short."
+```
 
 ## References
 
