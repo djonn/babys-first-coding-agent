@@ -1,4 +1,5 @@
 import { getCliAction, type PromptAction } from "./cli.js";
+import { loop } from "./loop.js";
 import { addUserMessage, prompt } from "./provider.js";
 import { readSession, writeSession } from "./session.js";
 
@@ -22,8 +23,8 @@ const handlePrompt = async (action: PromptAction): Promise<void> => {
   console.log("> " + action.message);
   console.log();
 
-  const response = await prompt(session, { model: action.model });
-  console.log(response);
+  await loop(session, { model: action.model! });
+
   console.log();
   console.log("Session: " + session.id);
 

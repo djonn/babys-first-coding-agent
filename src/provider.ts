@@ -1,15 +1,21 @@
 import type {
+  ChatCompletionAssistantMessage,
+  ChatCompletionChoices,
+  ChatCompletionMessage,
   ChatCompletionRequest,
   ChatCompletionResponse,
+  ChatCompletionTool,
+  ChatCompletionToolMessage,
 } from "./provider-types.js";
 import type { Session } from "./session.js";
 
 const API_KEY: string | undefined = process.env["OPENAI_API_KEY"];
 const BASE_URL: string | undefined = process.env["OPENAI_API_BASE_URL"];
-const MODEL = "gemma-4-26b";
+export const MODEL = "gemma-4-26b";
 
-type PromptOptions = {
-  model: string | undefined;
+export type PromptOptions = {
+  model: string;
+  tools?: ChatCompletionTool[] | undefined;
 };
 
 /**
@@ -17,11 +23,12 @@ type PromptOptions = {
  */
 export const prompt = async (
   session: Session,
-  options?: PromptOptions,
-): Promise<string> => {
+  options?: Partial<PromptOptions>,
+): Promise<ChatCompletionChoices[]> => {
   const body: ChatCompletionRequest = {
     model: options?.model ?? MODEL,
     messages: session.conversation.map((x) => x.message),
+    tools: options?.tools,
   };
 
   const response = await fetch(`${BASE_URL}/chat/completions`, {
@@ -34,31 +41,53 @@ export const prompt = async (
   });
 
   const data = (await response.json()) as ChatCompletionResponse;
-  const lastMessage = data.choices.at(-1);
 
-  if (data.choices.length > 1) console.warn("More than 1 choice in response");
+  for (const message of data.choices
+    .map((x) => x.message)
+    .filter((x) => isAssistantMessage(x))) {
+    addAssistantMessage(message, session);
+  }
 
-  if (!lastMessage) throw new Error("No last message");
-  if (lastMessage.finish_reason != "stop")
-    throw new Error(
-      `Finish reason should have been "stop", but was ${lastMessage.finish_reason}`,
-    );
+  return data.choices;
+};
 
+export const isAssistantMessage = (
+  message: ChatCompletionMessage,
+): message is ChatCompletionAssistantMessage => message.role === "assistant";
+
+export const isToolMessage = (
+  message: ChatCompletionMessage,
+): message is ChatCompletionToolMessage => message.role === "tool";
+
+const addAssistantMessage = (
+  message: ChatCompletionAssistantMessage,
+  session: Session,
+) => {
   session.conversation.push({
     persisted: false,
     message: {
       role: "assistant",
-      content: lastMessage.message.content,
-      reasoning_content: lastMessage.message.reasoning_content,
+      content: message.content,
+      reasoning_content: message.reasoning_content,
+      tool_calls: message.tool_calls,
     },
   });
-
-  return lastMessage.message.content;
 };
 
 export const addUserMessage = (message: string, session: Session): void => {
   session.conversation.push({
     persisted: false,
-    message: { role: "user", content: message, reasoning_content: undefined },
+    message: { role: "user", content: message },
+  });
+};
+
+export const addToolMessage = (
+  toolCallId: string,
+  content: string,
+  session: Session,
+) => {
+  session.conversation.push({
+    persisted: false,
+    message: { role: "tool", tool_call_id: toolCallId, content: content },
   });
 };

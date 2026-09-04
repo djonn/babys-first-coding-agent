@@ -13,11 +13,13 @@ Here are some goals, maybe they will change
 - [x] Model selection in CLI.
 - [x] Persist a session/context to allow conversations.
 - [ ] System prompt read from AGENTS.md
-- [ ] Tool usage loop (dummy tool)
+- [x] Tool usage loop (dummy tool)
 - [ ] Glob Files tool (return path + bytes, maybe line count)
 - [ ] Read File tool (whole file)
 - [ ] Read File tool (line range)
-- [ ] Write File tool
+- [ ] Write File tool (whole file)
+- [ ] Update File tool (line range)
+- [ ] Continuous chat mode
 
 ## How to run
 
@@ -32,3 +34,5 @@ npm run dev -- "What are some lesser known museums in Copenhagen? Keep the answe
 ## References
 
 OpenAI API Reference - https://developers.openai.com/api/reference/overview
+OpenAI API Reference | Completions - https://developers.openai.com/api/reference/resources/chat/subresources/completions
+JSON Schema Reference - https://json-schema.org/understanding-json-schema/reference
